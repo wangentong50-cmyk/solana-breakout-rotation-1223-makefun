@@ -20,15 +20,15 @@ import makefun_bars  # noqa: E402
 MIN_NOTIONAL = 1_000_000
 MAX_WEIGHT = 0.25
 TARGET_WEIGHT = 0.18
-REBALANCE_EVERY = 8
-BREAKOUT_WINDOW = 72          # prior bars whose high must be exceeded
-BREAKOUT_MARGIN = 0.01        # close at least 1% above that high
-TREND_WINDOW = 24
-MAX_POSITIONS = 2
+REBALANCE_EVERY = 4
+BREAKOUT_WINDOW = 12          # prior bars whose high must be exceeded
+BREAKOUT_MARGIN = 0.0        # close at least 1% above that high
+TREND_WINDOW = 8
+MAX_POSITIONS = 3
 TRAILING_STOP = 0.10          # exit 10% below post-entry peak close
 HARD_STOP = -0.07
 DRAWDOWN_BREAKER = 0.18       # flatten well before the 25% guardrail
-COOLDOWN_BARS = 24            # no re-entry into a symbol just stopped out
+COOLDOWN_BARS = 8            # no re-entry into a symbol just stopped out
 
 history = {}                  # symbol -> list of closes
 entry_peak = {}               # symbol -> highest close since entry
@@ -181,4 +181,4 @@ def validate_orders(orders):
 
 
 if __name__ == "__main__":
-    makefun_bars.run(lambda state: validate_orders(on_batch(state)))
+    makefun_bars.run(lambda state, batch: validate_orders(on_batch(state)))
